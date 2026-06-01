@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+package-lock.json.bak
+
+# Build artifacts
+dist/
+build/
+*.tgz
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Local env / secrets — never commit these
+.env
+.env.*
+!.env.example

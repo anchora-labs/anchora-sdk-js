@@ -1,0 +1,59 @@
+{
+  "name": "@anchora/sdk",
+  "version": "2.4.0",
+  "description": "Official JavaScript SDK for Anchora VaaS - Blockchain Data Anchoring Platform (with Hybrid API v2.0, Key Management)",
+  "main": "src/index.js",
+  "module": "src/index.mjs",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.mjs",
+      "require": "./src/index.js",
+      "types": "./src/index.d.ts"
+    }
+  },
+  "keywords": [
+    "anchora",
+    "blockchain",
+    "verification",
+    "vaas",
+    "data-integrity",
+    "tamper-proof",
+    "merkle-tree",
+    "polygon",
+    "e2e-encryption",
+    "key-management",
+    "x3dh"
+  ],
+  "author": "Anchora Team <vigneshwaran.bs@anchora.co.in>",
+  "license": "MIT",
+  "homepage": "https://github.com/anchora-labs/anchora-sdk-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anchora-labs/anchora-sdk-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anchora-labs/anchora-sdk-js/issues",
+    "email": "vigneshwaran.bs@anchora.co.in"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "scripts": {
+    "test": "node tests/parity.test.cjs",
+    "prepublishOnly": "echo 'Ready to publish @anchora/sdk v2.4.0'"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.9.7",
+    "axios": "^1.7.9",
+    "form-data": "^4.0.5"
+  },
+  "files": [
+    "src/**/*",
+    "README.md"
+  ]
+}
