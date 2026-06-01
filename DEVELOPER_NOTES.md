@@ -336,7 +336,7 @@ import AnchoraClient, {
 
 const client = new AnchoraClient({
   apiKey: process.env.ANCHORA_API_KEY!,
-  baseURL: 'https://api.anchora.com'
+  baseURL: 'https://api.anchora.co.in'
 });
 
 // TypeScript knows the structure

@@ -3,7 +3,7 @@ const AnchoraClient = require('../src/AnchoraClient');
 // Initialize client
 const client = new AnchoraClient({
   apiKey: 'your-api-key-here',
-  baseURL: 'http://localhost:4000' // or 'https://anchora-vaas-api.onrender.com' for production
+  baseURL: process.env.ANCHORA_BASE_URL || 'https://api.anchora.co.in' // override for local dev: http://localhost:4000
 });
 
 async function fileUploadExamples() {

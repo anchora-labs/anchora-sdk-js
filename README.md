@@ -1,12 +1,21 @@
 # Anchora SDK
 
-Official JavaScript SDK for Anchora - Add blockchain-backed data integrity to any application.
+[![npm version](https://img.shields.io/npm/v/@anchora/sdk.svg)](https://www.npmjs.com/package/@anchora/sdk)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node](https://img.shields.io/node/v/@anchora/sdk.svg)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-supported-blue.svg)](https://www.typescriptlang.org/)
+
+Official JavaScript / TypeScript SDK for [**Anchora**](https://www.anchora.co.in) — anchor any data hash to the Polygon blockchain, verify integrity later, and detect tampering with zero data exposure.
+
+Built for developers shipping audit-grade, tamper-evident records in healthcare, finance, supply chain, document verification, and any domain where data integrity matters more than storage.
 
 ## Installation
 
 ```bash
 npm install @anchora/sdk
 ```
+
+> **Requires Node.js 14+.** Works in modern browsers and Node.js. TypeScript types are bundled — no `@types/*` package needed.
 
 ## Quick Start
 
@@ -31,16 +40,24 @@ console.log('Data anchored:', result.hash);
 
 ## Features
 
-- ✅ **Stateless Verification** - No data stored on Anchora servers
-- ✅ **Blockchain Proof** - Immutable proof on Polygon blockchain
-- ✅ **Automatic Hashing** - SHA-256 with canonical JSON
-- ✅ **File Upload & Verification** - Upload and verify documents (PDF, images, etc.) - NEW in v2.1.0
-- ✅ **Batch Operations** - Anchor up to 100 records at once (NEW in v1.1.0)
-- ✅ **Encryption Helpers** - AES-256 encryption built-in
-- ✅ **Tamper Detection** - Verify data hasn't been modified
-- ✅ **Health Monitoring** - Check system status and dependencies (NEW in v1.1.0)
-- ✅ **Retry Logic** - Automatic retries with exponential backoff
-- ✅ **TypeScript Support** - Full type definitions included
+- ✅ **Hash-only mode** — anchor a SHA-256 hash without sending your data anywhere (the most private and recommended mode)
+- ✅ **Blockchain proof** — every record is provably anchored on Polygon, batched via Merkle tree for ~$0.000007 per record
+- ✅ **Canonical hashing** — deterministic SHA-256 over JSON (byte-identical to the server)
+- ✅ **AES-256-GCM encryption** — built-in with PBKDF2 key derivation (100k iterations) when you need to store data
+- ✅ **File support** — upload + hash + verify documents (PDF, images, DOCX, etc.) up to 50MB
+- ✅ **Batch operations** — anchor up to 100 records in a single API call
+- ✅ **Tamper detection** — verify on read; mismatches throw with a clear error
+- ✅ **Webhook callbacks** — get notified when batches are anchored on-chain
+- ✅ **Auto-retry** — exponential backoff on transient failures
+- ✅ **TypeScript types** — full `.d.ts` bundled
+- ✅ **Audited cryptography** — uses [`@noble/curves`](https://github.com/paulmillr/noble-curves) for X25519 / Ed25519 (Signal-style key management)
+
+## Use cases
+
+- **Tamper-evident audit logs** — anchor every record write; prove later that history wasn't rewritten
+- **Document authenticity** — university certificates, medical reports, legal contracts (verify with a single hash)
+- **Supply chain integrity** — anchor shipment milestones; prove provenance at delivery
+- **Regulatory compliance** — immutable, third-party-verifiable record of what happened when
 
 ## Configuration
 
@@ -48,7 +65,7 @@ console.log('Data anchored:', result.hash);
 const anchora = new AnchoraClient({
   apiKey: 'dcp_live_...',           // Required: Your API key
   projectId: 'proj_...',             // Optional: Project ID
-  baseURL: 'https://api.anchora.com', // Optional: Custom API URL
+  baseURL: 'https://api.anchora.co.in', // Optional: Custom API URL (defaults to production)
   timeout: 30000,                    // Optional: Request timeout (ms)
   retries: 3,                        // Optional: Number of retries
   retryDelay: 1000                   // Optional: Retry delay (ms)
@@ -989,13 +1006,18 @@ try {
 5. **Handle Errors** - Implement proper error handling for all operations
 6. **Secure Keys** - Store encryption keys and API keys securely
 
-## Support
+## Support & Links
 
-- Documentation: https://docs.anchora.com
-- API Reference: https://api.anchora.com/docs
-- GitHub: https://github.com/anchora/sdk
-- Email: support@anchora.com
+- **Website:** https://www.anchora.co.in
+- **GitHub (this repo):** https://github.com/anchora-labs/anchora-sdk-js
+- **npm:** https://www.npmjs.com/package/@anchora/sdk
+- **Issues / bug reports:** https://github.com/anchora-labs/anchora-sdk-js/issues
+- **Email:** vigneshwaran.bs@anchora.co.in
+
+## Contributing
+
+PRs welcome — please open an issue first to discuss the change. Bug reports and security disclosures appreciated; for security issues, please email rather than filing a public issue.
 
 ## License
 
-MIT License - see LICENSE file for details
+MIT — see [LICENSE](./LICENSE) for details.

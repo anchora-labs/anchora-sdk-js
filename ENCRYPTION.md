@@ -514,9 +514,10 @@ const key = 'short'; // ❌ Too short
 
 ## Support
 
-- Documentation: https://docs.anchora.com
+- Website: https://www.anchora.co.in
+- GitHub: https://github.com/anchora-labs/anchora-sdk-js
 - GitHub: https://github.com/anchora/sdk
-- Email: support@anchora.com
+- Email: vigneshwaran.bs@anchora.co.in
 
 ## License
 
